@@ -425,7 +425,12 @@
   </div>
 
   <div class="section">
-    <button class="btn btn-success no-print" onclick="printInvoice()">
+    <label>ファイル名</label>
+    <div style="display:flex;align-items:center;gap:6px">
+      <input type="text" id="fileName" placeholder="例：テクノポリス_請求書" style="flex:1">
+      <span style="font-size:12px;color:#aaa;white-space:nowrap">.pdf</span>
+    </div>
+    <button class="btn btn-success no-print" style="margin-top:10px" onclick="printInvoice()">
       📄 PDFで保存
     </button>
   </div>
@@ -485,7 +490,7 @@
       if (state.items) items = state.items;
       if (state.trashedItems) trashedItems = state.trashedItems;
       ['clientName','fromName','fromAddress','fromTel','fromEmail',
-       'invNumber','issueDate','bankName','bankAccount','bankHolder','notes'].forEach(id => {
+       'invNumber','issueDate','bankName','bankAccount','bankHolder','notes','fileName'].forEach(id => {
         const el = document.getElementById(id);
         if (el && state[id] !== undefined) el.value = state[id];
       });
@@ -505,7 +510,7 @@
       fromEmail: g('fromEmail'), invNumber: g('invNumber'),
       issueDate: g('issueDate'), bankName: g('bankName'),
       bankAccount: g('bankAccount'), bankHolder: g('bankHolder'),
-      notes: g('notes'), taxRate: g('taxRate'), itemRate: g('itemRate'), items, trashedItems
+      notes: g('notes'), taxRate: g('taxRate'), itemRate: g('itemRate'), fileName: g('fileName'), items, trashedItems
     }));
   }
 
@@ -735,7 +740,9 @@
 
       const clientName = document.getElementById('clientName').value || '請求書';
       const docType = currentMode === 'invoice' ? '請求書' : '納品書';
-      pdf.save(`${clientName}_${docType}.pdf`);
+      const customName = document.getElementById('fileName').value.trim();
+      const fileName = customName || `${clientName}_${docType}`;
+      pdf.save(`${fileName}.pdf`);
     } catch(e) {
       alert('PDF生成に失敗しました。もう一度お試しください。');
     }
