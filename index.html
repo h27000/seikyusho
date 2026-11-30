@@ -370,6 +370,8 @@
 
   <div class="section">
     <h3>請求書情報</h3>
+    <label>タイトル</label>
+    <input type="text" id="docTitle" placeholder="空欄で自動（請求書／納品書）" oninput="render()">
     <label>発行日</label>
     <input type="date" id="issueDate" oninput="render()">
   </div>
@@ -490,7 +492,7 @@
       if (state.items) items = state.items;
       if (state.trashedItems) trashedItems = state.trashedItems;
       ['clientName','fromName','fromAddress','fromTel','fromEmail',
-       'invNumber','issueDate','bankName','bankAccount','bankHolder','notes','fileName'].forEach(id => {
+       'invNumber','issueDate','bankName','bankAccount','bankHolder','notes','fileName','docTitle'].forEach(id => {
         const el = document.getElementById(id);
         if (el && state[id] !== undefined) el.value = state[id];
       });
@@ -510,7 +512,7 @@
       fromEmail: g('fromEmail'), invNumber: g('invNumber'),
       issueDate: g('issueDate'), bankName: g('bankName'),
       bankAccount: g('bankAccount'), bankHolder: g('bankHolder'),
-      notes: g('notes'), taxRate: g('taxRate'), itemRate: g('itemRate'), fileName: g('fileName'), items, trashedItems
+      notes: g('notes'), taxRate: g('taxRate'), itemRate: g('itemRate'), fileName: g('fileName'), docTitle: g('docTitle'), items, trashedItems
     }));
   }
 
@@ -650,7 +652,9 @@
     }).join('');
 
     const isInvoice = currentMode === 'invoice';
-    const titleText = isInvoice ? '請　求　書' : '納　品　書';
+    const defaultTitle = isInvoice ? '請　求　書' : '納　品　書';
+    const customTitle = g('docTitle').trim();
+    const titleText = customTitle || defaultTitle;
 
     document.getElementById('invoice').innerHTML = `
       <div class="inv-title">${titleText}</div>
